@@ -1,0 +1,732 @@
+/* ==========================================================================
+   TIỆM SÁCH SHADOWGARDEN — Tệp CSS ngoài (External Stylesheet)
+   Được liên kết qua <link rel="stylesheet" href="./css/style.css"> ở cả hai tệp
+   index.html và dat-sach.html để dùng chung giao diện thống nhất toàn trang.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   PHẦN 1: THIẾT LẬP CHUNG CHO TOÀN TRANG (RESET & TYPOGRAPHY CƠ BẢN)
+   ========================================================================== */
+
+/*
+   Vị trí HTML: Áp dụng cho MỌI phần tử trên cả index.html và dat-sach.html (bộ chọn toàn cục *).
+   Lý do dùng ở đầu tệp:
+   - box-sizing: border-box tính width bao gồm cả content + padding + border.
+   - Giúp khi đặt width: 100% cho thẻ .book-card hay ô <input>, phần tử KHÔNG bị phình to
+     và gây tràn cuộn ngang màn hình (khắc phục lỗi mặc định của content-box).
+*/
+* {
+  box-sizing: border-box;
+}
+
+/*
+   Vị trí HTML: Thẻ <body id="dau-trang"> ở cả index.html và dat-sach.html.
+   Lưu ý: Cố tình KHÔNG đặt font-size cho thẻ <html> để cỡ chữ rem tự co giãn theo
+   cài đặt cỡ chữ của người dùng trên trình duyệt (Trung bình 16px, Lớn 20px).
+*/
+body {
+  width: 90%;                                    /* Chiều rộng chiếm 90% khung nhìn (đơn vị % theo phần tử cha) để chừa khoảng thở hai bên trên điện thoại */
+  max-width: 960px;                              /* Giới hạn bề rộng tối đa 960px để trên màn hình máy tính lớn dòng chữ không bị trải quá dài khó đọc */
+  min-height: 100vh;                             /* Chiều cao tối thiểu bằng 100% chiều cao khung nhìn (vh) để nền giấy phủ kín màn hình kể cả khi trang ít chữ */
+  margin: 0 auto;                                /* Lề trên/dưới 0, trái/phải auto -> trình duyệt tự chia đều phần thừa hai bên để căn giữa toàn bộ trang (phải đi kèm width < 100%) */
+  font-family: "Be Vietnam Pro", Arial, sans-serif; /* Phông Google Fonts không chân dễ đọc kèm phông dự phòng Web Safe (Arial, sans-serif) phòng khi mất mạng */
+  font-size: 1rem;                               /* Dùng rem thay px để cỡ chữ toàn trang kế thừa và phóng to đúng khi người dùng đổi cỡ chữ trình duyệt */
+  line-height: 1.6;                              /* Chiều cao dòng KHÔNG ĐƠN VỊ (tỷ lệ 1.6) để thẻ con kế thừa tỷ lệ rồi tự nhân với cỡ chữ riêng, tránh chữ to (h1, h2) bị dính dòng */
+  color: #2b2b2b;                                /* Màu chữ đen than (HEX) dễ chịu cho mắt hơn đen tuyệt đối #000, tự động kế thừa xuống các phần tử con */
+  background-color: #fbf7f0;                     /* Màu nền giấy kem ấm (HEX) tạo cảm giác tiệm sách gần gũi; lưu ý background-color không tự kế thừa */
+}
+
+/*
+   Vị trí HTML: Bộ chọn nhóm áp dụng cho tất cả tiêu đề <h1>, <h2>, <h3>, <h4>
+   và <p class="site-name"> trong <header> ở cả index.html và dat-sach.html.
+   Tác dụng: Dùng chung 1 bộ phông có chân (Lora) và màu xanh navy thương hiệu để tạo sự phân cấp rõ ràng giữa tiêu đề và nội dung.
+*/
+h1,
+h2,
+h3,
+h4,
+.site-name {
+  font-family: "Lora", Georgia, serif;           /* Phông có chân (serif) sang trọng, cổ điển hợp chủ đề sách; dự phòng bằng Georgia và serif */
+  color: #1f4e78;                                /* Màu xanh dương trầm (HEX) làm màu nhận diện chính của tiệm sách */
+}
+
+/*
+   Vị trí HTML:
+   - index.html: <h1>Tiệm Sách ShadowGarden</h1> bên trong <section class="store-intro">.
+   - dat-sach.html: <h1>Đặt giữ sách tại Tiệm Sách ShadowGarden</h1> bên trong <article class="book-card">.
+   Tác dụng: Tiêu đề cấp cao nhất (duy nhất 1 thẻ/trang) nổi bật nhất về cỡ chữ.
+*/
+h1 {
+  font-size: 2rem;                               /* Gấp 2 lần cỡ chữ gốc (32px khi mặc định 16px), tạo điểm nhấn chính của trang */
+  line-height: 1.3;                              /* Tiêu đề lớn dùng khoảng cách dòng gọn hơn 1.6 để khi xuống dòng nhìn chắc khối */
+  margin-top: 0;                                 /* Xóa lề trên mặc định của trình duyệt để khoảng cách phía trên kiểm soát hoàn toàn bởi padding của khung chứa */
+  margin-bottom: 0.75rem;                        /* Tạo khoảng hở vừa đủ giữa tiêu đề chính và đoạn mô tả phía dưới */
+}
+
+/*
+   Vị trí HTML:
+   - index.html: Các tiêu đề mục lớn <h2> trong <section> ("Sách nổi bật tại tiệm", "Kệ sách tuyển chọn...", "Danh mục...", "Bảng giá...") và trong <aside>.
+   - dat-sach.html: <h2>Biểu mẫu đặt giữ sách</h2> và <h2>Lưu ý khi đặt giữ</h2>.
+*/
+h2 {
+  font-size: 1.5rem;                             /* Tương đương 24px (1.5 x 16px), nhỏ hơn h1 để phân rõ bậc tiêu đề */
+  line-height: 1.35;                             /* Giữ dòng gọn khi tiêu đề dài tự xuống hàng trên màn hình hẹp */
+  margin-top: 1.5rem;                            /* Đẩy xa phần phía trên để tách biệt rõ các mục lớn */
+  margin-bottom: 0.75rem;                        /* Khoảng cách vừa phải tới nội dung bên dưới */
+}
+
+/*
+   Vị trí HTML: Tên của 5 bộ truyện trong các thẻ <article class="book-card"> ở index.html
+   (I'm an Evil God, Kage no Jitsuryokusha..., The Extra's..., Sashimi Sword Master, Blink Master...).
+*/
+h3 {
+  font-size: 1.35rem;                            /* Nổi bật tên từng bộ truyện nhưng vẫn nhỏ hơn tiêu đề mục h2 */
+  line-height: 1.4;                              /* Thoáng mắt khi tên truyện tiếng Anh/Nhật dài phải ngắt thành 2 dòng */
+  margin-top: 0;                                 /* Bám gọn vào mép padding trên của .book-card */
+  margin-bottom: 0.75rem;                        /* Tách tên truyện với ảnh bìa phía dưới */
+}
+
+/*
+   Vị trí HTML: Các tiêu đề mục nhỏ bên trong bài giới thiệu chi tiết S01 ở index.html
+   ("Giới thiệu sách", "Điểm nổi bật của ấn bản", "Gợi ý bảo quản...").
+*/
+h4 {
+  font-size: 1.1rem;                             /* Hơi lớn hơn văn bản thường (1rem) để đánh dấu đầu mục nhỏ */
+  line-height: 1.4;                              /* Giữ tỷ lệ dòng cân đối */
+  margin-top: 1.25rem;                           /* Tách khỏi đoạn trước */
+  margin-bottom: 0.5rem;                         /* Bám sát đoạn nội dung của chính mục đó */
+}
+
+/*
+   Vị trí HTML: Tất cả thẻ đoạn văn <p> trên cả index.html và dat-sach.html.
+   Tác dụng: Chuẩn hóa khoảng cách giữa các đoạn văn bằng margin-bottom thống nhất, tránh margin-top mặc định gây khó kiểm soát gộp lề.
+*/
+p {
+  margin-top: 0;                                 /* Bỏ lề trên mặc định để dễ tính khoảng cách từ trên xuống */
+  margin-bottom: 0.85rem;                        /* Tạo nhịp thở đều giữa các đoạn văn */
+}
+
+/*
+   Vị trí HTML: Thẻ <hr> nằm cuối phần giới thiệu sách I'm an Evil God trong index.html,
+   dùng để ngăn cách nội dung bài giới thiệu với 2 nút hành động ("Đọc thử", "Đặt giữ").
+*/
+hr {
+  border: none;                                  /* Tắt viền 3D mặc định cũ kỹ của trình duyệt */
+  border-top: 1px solid #d9d2c5;                 /* Thay bằng một đường kẻ mảnh 1px đồng màu với viền khung thẻ */
+  margin: 1.5rem 0;                              /* Chừa khoảng trống đều trên dưới để phân vùng thoáng */
+}
+
+/*
+   Vị trí HTML: Tất cả thẻ <img class="book-cover"> ảnh bìa sách trong index.html.
+   Tác dụng: Bảo vệ giao diện di động — ảnh không bao giờ rộng vượt quá khung cha và không bị méo tỷ lệ.
+*/
+img {
+  max-width: 100%;                               /* Không cho phép ảnh tràn ra khỏi thẻ cha trên màn hình nhỏ */
+  height: auto;                                  /* Tự tính lại chiều cao theo đúng tỷ lệ ảnh gốc để ảnh không bị dẹt hay kéo giãn */
+}
+
+/*
+   Vị trí HTML: Các phần tử đích của liên kết neo trên thanh điều hướng:
+   - #danh-muc (<section id="danh-muc"> ở index.html)
+   - #bang-gia (<section id="bang-gia"> ở index.html)
+   - #gio-mo-cua (<p id="gio-mo-cua"> trong <footer> ở cả 2 trang)
+   Tác dụng: Vì <header> dùng position: sticky dính trên cùng, nếu không có scroll-margin-top thì khi bấm menu
+   nhảy tới mục, phần tiêu đề mục sẽ bị thanh <header> che mất.
+*/
+#danh-muc,
+#bang-gia,
+#gio-mo-cua {
+  scroll-margin-top: 10rem;                      /* Chừa sẵn khoảng đệm phía trên khi trình duyệt cuộn tới #id để nội dung lộ rõ ngay dưới header dính */
+}
+
+
+/* ==========================================================================
+   PHẦN 2: PHẦN ĐẦU TRANG (HEADER), Ô TÌM KIẾM & THANH ĐIỀU HƯỚNG (NAV)
+   ========================================================================== */
+
+/*
+   Vị trí HTML: Thẻ ngữ nghĩa <header> (vùng banner) nằm trực tiếp trong <body> ở cả index.html và dat-sach.html.
+   Tác dụng: Giữ tên tiệm, ô tìm kiếm và menu luôn bám mép trên màn hình khi khách cuộn xuống xem sách.
+*/
+header {
+  position: sticky;                              /* Dính theo luồng: bình thường nằm đầu trang, cuộn tới top: 0 thì dính chặt mép trên */
+  top: 0;                                        /* Mốc kích hoạt dính ngay sát mép trên khung nhìn */
+  z-index: 10;                                   /* Đặt z-index ở CHÍNH header (tổ tiên tạo ngữ cảnh xếp chồng) để header luôn đè lên .book-card (position: relative) khi cuộn */
+  background-color: #fbf7f0;                     /* PHẢI đặt màu nền đặc trùng nền trang; nếu để trong suốt thì chữ và ảnh bên dưới sẽ xuyên qua làm rối mắt */
+  border-bottom: 2px solid #d9d2c5;              /* Kẻ gạch dưới dày 2px ngăn cách rõ ranh giới giữa header dính và nội dung cuộn bên dưới */
+  padding: 0.75rem 0;                            /* Đệm trên dưới cho thoáng, không đệm trái phải để chữ thẳng hàng với mép <main> */
+  margin-bottom: 1.25rem;                        /* Đẩy khối nội dung đầu tiên của <main> tách ra một chút */
+}
+
+/*
+   Vị trí HTML: <p class="site-name"> trong <header> ở cả 2 trang (chứa chữ "Tiệm Sách ShadowGarden").
+*/
+.site-name {
+  font-size: 1.5rem;                             /* Cỡ chữ nổi bật như tên biển hiệu cửa hàng */
+  font-weight: 700;                              /* In đậm (Bold) để tăng nhận diện thương hiệu */
+  letter-spacing: 0.5px;                         /* Giãn nhẹ khoảng cách chữ cái cho thoáng và trang trọng */
+  margin: 0 0 0.5rem 0;                          /* Viết gọn 4 chiều (trên, phải, dưới, trái): chỉ giữ lề dưới 0.5rem ngăn với ô tìm kiếm */
+}
+
+/*
+   Vị trí HTML: Thẻ <a href="index.html"> bọc chữ "Tiệm Sách ShadowGarden" bên trong <p class="site-name">.
+   Tác dụng: Cho phép bấm vào tên tiệm để về trang chủ nhưng không bị hiện gạch chân xanh mặc định của thẻ <a>.
+*/
+.site-name a {
+  color: inherit;                                /* Kế thừa màu xanh #1f4e78 từ .site-name thay vì màu xanh tím mặc định của liên kết */
+  text-decoration: none;                         /* Bỏ gạch chân mặc định của thẻ <a> để trông giống logo thương hiệu */
+}
+
+/*
+   Vị trí HTML: <section class="store-intro"> nằm đầu tiên trong <main> ở index.html (chứa <h1>Tiệm Sách ShadowGarden</h1>).
+   Tác dụng: Tạo hộp chào mừng gọn gàng, giúp khách vừa mở trang đã thấy ngay tên tiệm và giới thiệu tổng quan.
+*/
+.store-intro {
+  background-color: #ffffff;                     /* Nền trắng nổi bật nhẹ trên nền trang màu giấy kem #fbf7f0 */
+  border: 1px solid #d9d2c5;                     /* Viền mảnh bao quanh tạo khối thẻ sạch sẽ */
+  border-left: 4px solid #1f4e78;                /* Viền trái dày màu xanh thương hiệu tạo điểm nhấn dẫn hướng mắt nhìn */
+  border-radius: 8px;                            /* Bo tròn 4 góc mềm mại */
+  padding: 1.25rem 1.5rem;                       /* Đệm trong (trên/dưới 1.25rem, trái/phải 1.5rem) để chữ không dính sát mép viền */
+  margin: 1rem 0 1.5rem 0;                       /* Khoảng cách trên dưới tách khỏi header và mục sách nổi bật */
+}
+
+/*
+   Vị trí HTML: Đoạn văn <p> giới thiệu tiệm bên trong <section class="store-intro"> ở index.html.
+*/
+.store-intro p {
+  margin-bottom: 0;                              /* Xóa lề dưới của đoạn cuối cùng để khoảng đệm đáy của hộp .store-intro cân đối với mép trên */
+}
+
+/*
+   Vị trí HTML: Biểu mẫu tìm kiếm <form class="search-form" method="get"> trong <header> ở cả 2 trang.
+*/
+.search-form {
+  margin-bottom: 0.5rem;                         /* Tạo khoảng hở ngăn cách ô tìm kiếm với thanh menu <nav> ngay bên dưới */
+}
+
+/*
+   Vị trí HTML: Nhãn <label for="tu-khoa">Tìm sách</label> bên trong .search-form ở cả 2 trang.
+*/
+.search-form label {
+  font-weight: 500;                              /* Hơi đậm (Medium) để dễ nhận ra nhãn ô tìm kiếm */
+  margin-right: 0.5rem;                          /* Tách chữ "Tìm sách" khỏi mép trái của ô nhập */
+}
+
+/*
+   Vị trí HTML: Ô nhập <input type="text" id="tu-khoa" name="tu_khoa"> bên trong .search-form ở cả 2 trang.
+*/
+.search-form input {
+  font-family: inherit;                          /* Ép ô input dùng chung phông Be Vietnam Pro (mặc định trình duyệt dùng phông hệ thống khác) */
+  font-size: 0.95rem;                            /* Cỡ chữ gọn gàng, co giãn theo rem */
+  padding: 0.35rem 0.65rem;                      /* Tạo khoảng đệm trong ô để chữ người dùng gõ không dính sát viền */
+  border: 1px solid #d9d2c5;                     /* Viền đồng bộ màu giấy của toàn trang */
+  border-radius: 4px;                            /* Bo góc nhẹ */
+  background-color: #ffffff;                     /* Nền trắng để nổi rõ vùng cần gõ chữ */
+  color: #2b2b2b;                                /* Màu chữ gõ vào rõ nét */
+  width: 60%;                                    /* Rộng 60% theo chiều ngang cha để tự thu nhỏ hợp lý trên điện thoại 390px */
+  max-width: 280px;                              /* Không kéo dài quá 280px trên màn hình máy tính rộng */
+}
+
+/*
+   Vị trí HTML: Nút <button type="submit">Tìm</button> bên trong .search-form ở cả 2 trang.
+*/
+.search-form button {
+  font-family: inherit;                          /* Dùng cùng phông chữ trang */
+  font-size: 0.95rem;                            /* Khớp chiều cao chữ với ô input bên cạnh */
+  font-weight: 500;                              /* Đậm vừa để dễ bấm */
+  padding: 0.35rem 0.9rem;                       /* Đệm bằng ô input để hai phần tử thẳng hàng đẹp mắt */
+  border: 1px solid rgb(31, 78, 120);            /* Minh họa cách viết màu RGB (tương đương #1f4e78) */
+  border-radius: 4px;                            /* Bo góc đồng bộ với ô input */
+  background-color: rgb(31, 78, 120);            /* Nền xanh navy nổi bật nút hành động chính */
+  color: #ffffff;                                /* Chữ trắng tương phản cao trên nền xanh đậm */
+  cursor: pointer;                               /* Đổi con trỏ chuột thành hình bàn tay khi rê vào để báo hiệu nút bấm được */
+}
+
+/*
+   Vị trí HTML: Thẻ ngữ nghĩa <nav> (vùng navigation) trong <header> ở cả index.html và dat-sach.html.
+*/
+nav {
+  text-transform: uppercase;                     /* Tự động viết HOA toàn bộ chữ menu bằng CSS thay vì gõ chữ hoa cứng trong HTML */
+  letter-spacing: 0.5px;                         /* Giãn nhẹ chữ in hoa để dễ đọc hơn */
+}
+
+/*
+   Vị trí HTML: Thẻ <ul> là CON TRỰC TIẾP (dấu >) bên trong <nav> ở cả 2 trang.
+*/
+nav > ul {
+  list-style: none;                              /* Ẩn dấu chấm đầu dòng mặc định của danh sách <ul> để biến thành thanh menu ngang */
+  margin: 0;                                     /* Xóa lề ngoài mặc định của <ul> */
+  padding: 0;                                    /* Xóa khoảng thụt lề trái mặc định của <ul> để mục "TRANG CHỦ" thẳng mép trái */
+}
+
+/*
+   Vị trí HTML: Các thẻ <li> nằm trực tiếp trong nav > ul (chứa 5 liên kết menu).
+*/
+nav > ul > li {
+  display: inline-block;                         /* Xếp các mục menu nằm ngang nối tiếp nhau (vẫn tự xuống dòng nếu màn hình hẹp) giúp header dính gọn chiều cao */
+  margin-right: 1.1rem;                          /* Tạo khoảng cách giữa các mục menu với nhau */
+  margin-top: 0.25rem;                           /* Khoảng cách nhỏ phía trên phòng khi menu rớt thành 2 dòng trên điện thoại */
+}
+
+/*
+   Vị trí HTML: Bộ chọn hậu duệ — mọi thẻ <a> nằm bên trong <nav> ở cả 2 trang.
+*/
+nav a {
+  font-size: 0.9rem;                             /* Cỡ chữ nhỏ gọn hơn văn bản thường một chút để vừa vặn trên thanh menu */
+  font-weight: 500;                              /* Chữ đậm vừa cho rõ ràng */
+  color: #1f4e78;                                /* Màu xanh thương hiệu */
+  text-decoration: none;                         /* Bỏ gạch chân mặc định của liên kết cho thanh điều hướng gọn mắt */
+  padding-bottom: 2px;                           /* Chừa 2px phía dưới để đường gạch chân .active-link không dính sát chân chữ */
+}
+
+/*
+   Vị trí HTML: Thẻ <a class="active-link"> đánh dấu trang đang mở
+   ("Trang chủ" trên index.html; "Đặt giữ sách" trên dat-sach.html).
+*/
+nav a.active-link {
+  font-weight: 700;                              /* In đậm hơn các mục còn lại để người dùng biết ngay mình đang đứng ở trang nào */
+  border-bottom: 2px solid #b5462a;              /* Gạch chân màu đỏ gạch nhấn mạnh mục đang hoạt động */
+}
+
+
+/* ==========================================================================
+   PHẦN 3: THẺ SÁCH (.book-card), NHÃN GÓC (.badge) & CÁC KHỐI NỘI DUNG
+   ========================================================================== */
+
+/*
+   Vị trí HTML:
+   - index.html: 5 thẻ <article class="book-card"> (1 sách nổi bật + 4 sách trên kệ).
+   - dat-sach.html: 1 thẻ <article class="book-card"> bọc biểu mẫu đặt giữ sách.
+   Tác dụng: Áp dụng đầy đủ Mô hình hộp (Box Model) và làm "điểm tựa" định vị cho nhãn .badge.
+*/
+.book-card {
+  position: relative;                            /* QUAN TRỌNG: Làm điểm tựa (containing block) mà không dời vị trí thẻ, để .badge (absolute) bám vào góc thẻ sách thay vì bay ra góc màn hình */
+  background-color: #ffffff;                     /* Nền trắng tách bạch thẻ sách khỏi nền giấy kem của body */
+  border: 1px solid #d9d2c5;                     /* Viền mảnh 1px nét liền (viết gọn width + style + color) */
+  border-radius: 8px;                            /* Bo tròn 4 góc của thẻ (nền trắng tự bo theo) */
+  padding: 1.5rem;                               /* Vùng đệm bên trong viền (24px ở cỡ chuẩn) để ảnh và chữ không dính sát mép thẻ */
+  margin: 1.25rem 0;                             /* Lề ngoài trên/dưới đẩy các thẻ sách tách nhau ra; lề trái/phải 0 để khớp mép body */
+}
+
+/*
+   Vị trí HTML: Tiêu đề <h1> (trên dat-sach.html) và <h3> (tên 5 bộ truyện trên index.html) nằm trong .book-card.
+   Tác dụng: Vì .badge được đặt position: absolute ở góc trên-phải nên nó không giữ chỗ trong luồng;
+   nếu không chừa padding-right, tiêu đề dài trên màn hình nhỏ sẽ chạy đè lên dưới nhãn .badge.
+*/
+.book-card h1,
+.book-card h3 {
+  padding-right: 6.5rem;                         /* Chừa khoảng trống cố định bên phải để tiêu đề tự xuống dòng trước khi chạm vào nhãn .badge */
+}
+
+/*
+   Vị trí HTML: Thẻ <p class="badge"> nằm đầu mỗi <article class="book-card">
+   ("Bán chạy", "Hot nhất", "Mới về", "Đề cử", "Ấn bản đẹp" ở index.html; "Giữ sách 3 ngày" ở dat-sach.html).
+   Tác dụng: Gắn nhãn nổi góc trên bên phải thẻ sách mà không chiếm 1 dòng riêng đẩy tên sách tụt xuống.
+*/
+.badge {
+  position: absolute;                            /* Rời khỏi luồng thông thường (không giữ chỗ) và căn tọa độ theo mép trong của cha .book-card (position: relative) */
+  top: 1rem;                                     /* Cách mép trên của .book-card đúng 1rem */
+  right: 1rem;                                   /* Cách mép phải của .book-card đúng 1rem */
+  margin: 0;                                     /* BẮT BUỘC: Xóa margin mặc định của thẻ <p>, nếu không lề trên của <p> sẽ cộng thêm vào top làm nhãn bị lệch xuống */
+  padding: 0.25rem 0.75rem;                      /* Đệm trong nhỏ gọn tạo hình viên thuốc bao quanh chữ */
+  font-size: 0.85rem;                            /* Cỡ chữ nhỏ hơn nội dung chính để làm nhãn phụ tinh tế */
+  font-weight: 700;                              /* Chữ đậm nổi bật trên nền màu */
+  color: white;                                  /* Minh họa cách dùng Tên màu có sẵn (named color) tương phản tốt trên nền đậm */
+  background-color: #b5462a;                     /* Màu đỏ gạch mặc định cho nhãn nổi bật ("Bán chạy", "Hot nhất", "Giữ sách 3 ngày") */
+  border-radius: 999px;                          /* Giá trị bo cực lớn biến hình chữ nhật thành viên thuốc tròn hai đầu */
+}
+
+/*
+   Vị trí HTML: Bộ chọn kết hợp 2 lớp (.badge.badge-new, .badge.badge-pick, .badge.badge-academy)
+   trên các thẻ <p class="badge ..."> của sách S03, S04, S05 ở index.html.
+   Tác dụng: Kế thừa toàn bộ vị trí & hình dáng từ .badge, chỉ ghi đè màu nền (độ ưu tiên 2 class > 1 class) để phân loại nhãn.
+*/
+.badge.badge-new {
+  background-color: #1f4e78;                     /* Xanh navy cho nhãn "Mới về" (S03) */
+}
+
+.badge.badge-pick {
+  background-color: #355245;                     /* Xanh rêu trầm cho nhãn "Đề cử" (S04) */
+}
+
+.badge.badge-academy {
+  background-color: #4b3b75;                     /* Tím chàm ma thuật cho nhãn "Ấn bản đẹp" (S05) */
+}
+
+/*
+   Vị trí HTML: Thẻ <img class="book-cover"> ảnh bìa của 5 bộ truyện trong index.html.
+*/
+.book-cover {
+  display: block;                                /* Chuyển ảnh thành khối riêng để nằm tách biệt trên dòng mới, tránh khoảng trống chân dòng của inline */
+  margin-bottom: 1rem;                           /* Tạo khoảng hở giữa ảnh bìa và thông tin tác giả/giá bên dưới */
+  border: 1px solid #d9d2c5;                     /* Khung viền mảnh giúp ảnh bìa có nền sáng (như I'm an Evil God) không bị hòa lẫn vào nền thẻ trắng */
+  border-radius: 4px;                            /* Bo nhẹ 4 góc bìa sách */
+}
+
+/*
+   Vị trí HTML: Đoạn <p class="book-meta"> chứa Tác giả, Thể loại, Mã sách của từng bộ truyện ở index.html.
+*/
+.book-meta {
+  margin-bottom: 0.5rem;                         /* Đặt gần dòng giá bán .price ngay dưới để gom thành cụm thông tin sản phẩm */
+}
+
+/*
+   Vị trí HTML: Đoạn <p class="price"> hiển thị "Giá bán: ..." của 5 bộ truyện trong index.html.
+*/
+.price {
+  font-size: 1.125rem;                           /* Lớn hơn văn bản thường (18px) để khách nhìn lướt qua là thấy giá ngay */
+  font-weight: 700;                              /* In đậm làm nổi bật con số giá bán */
+  color: #b5462a;                                /* Màu đỏ gạch nhấn mạnh điểm chú ý mua hàng */
+  margin-bottom: 1rem;                           /* Tách dòng giá với đoạn mô tả phía dưới */
+}
+
+/*
+   Vị trí HTML: Thẻ <blockquote> trích dẫn câu hay trong bài giới thiệu I'm an Evil God ở index.html.
+*/
+blockquote {
+  margin: 1rem 0;                                /* Xóa thụt lề trái/phải mặc định quá sâu của trình duyệt, giữ lề trên/dưới 1rem */
+  padding: 0.85rem 1.15rem;                      /* Đệm trong để câu trích dẫn nằm gọn trong nền tô màu */
+  font-style: italic;                            /* Chữ nghiêng đặc trưng cho câu trích dẫn */
+  background-color: rgba(31, 78, 120, 0.08);     /* Minh họa màu RGBA: xanh navy với độ mờ 8% (0.08) tạo nền xanh rất nhẹ, không lấn át chữ */
+  border-left: 4px solid #b5462a;                /* Vạch đứng màu đỏ gạch bên trái (viền từng cạnh) đánh dấu khối trích dẫn */
+  border-radius: 0 6px 6px 0;                    /* Chỉ bo 2 góc bên phải (trên-phải, dưới-phải) để cạnh trái áp sát vạch đứng sắc nét */
+}
+
+/*
+   Vị trí HTML: Các danh sách <ul> và <ol> nằm bên trong <main> (điểm nổi bật, gợi ý đọc, danh mục 3 cấp ở index.html).
+*/
+main ul,
+main ol {
+  padding-left: 1.35rem;                         /* Thụt lề vừa phải đủ hiển thị chấm tròn/số thứ tự mà không tốn quá nhiều ngang trên di động */
+  margin-top: 0.25rem;                           /* Nối gọn với tiêu đề mục phía trên */
+  margin-bottom: 1rem;                           /* Tách khỏi phần tiếp theo */
+}
+
+/*
+   Vị trí HTML: Các mục <li> ở cả 3 cấp lồng nhau bên trong <ul class="category-list"> (mục Danh mục sách ở index.html).
+   Tác dụng: Minh họa bài học tránh lỗi dùng em cho danh sách lồng nhau — dùng 1rem nên cấp 1, cấp 2, cấp 3 đều giữ đúng 16px, KHÔNG bị nhân dồn phình to.
+*/
+.category-list li {
+  font-size: 1rem;                               /* Dùng rem (tính theo html) thay vì em (tính theo cha) để tránh phóng to dây chuyền ở cấp 2 và cấp 3 */
+  margin-top: 0.35rem;                           /* Tạo khoảng cách đều giữa từng dòng danh mục */
+}
+
+/*
+   Vị trí HTML: Thẻ <p class="book-actions"> bọc các nút liên kết ("Đọc thử", "Đặt giữ mã S0x") ở cuối mỗi .book-card trong index.html.
+*/
+.book-actions {
+  margin-bottom: 0;                              /* Bỏ lề dưới thừa vì thẻ cha .book-card đã có padding đáy 1.5rem */
+}
+
+/*
+   Vị trí HTML: Các thẻ <a class="btn-link"> ("Đọc thử bản đầu", "Đặt giữ mã S02–S05") và nút trong <aside> ở index.html.
+   Tác dụng: Biến liên kết văn bản thành nút bấm rõ ràng, dễ chạm trên cả chuột lẫn màn hình cảm ứng.
+*/
+.btn-link {
+  display: inline-block;                         /* Giúp thẻ <a> (mặc định là inline) nhận đầy đủ padding và margin trên/dưới mà vẫn đứng cạnh nhau cùng hàng */
+  padding: 0.5rem 1rem;                          /* Tăng vùng bấm rộng rãi cho nút */
+  margin-right: 0.5rem;                          /* Khoảng cách giữa 2 nút nằm cạnh nhau */
+  margin-bottom: 0.5rem;                         /* Khoảng cách nếu 2 nút tự rớt xuống 2 dòng trên màn hình hẹp */
+  font-size: 0.95rem;                            /* Cỡ chữ rõ ràng */
+  font-weight: 500;                              /* Chữ đậm vừa */
+  color: #1f4e78;                                /* Chữ xanh navy (kiểu nút phụ viền xanh) */
+  background-color: #fbf7f0;                     /* Nền kem dịu nhẹ */
+  border: 1px solid #1f4e78;                     /* Viền xanh nổi bật dáng nút */
+  border-radius: 6px;                            /* Bo góc mềm mại */
+  text-decoration: none;                         /* Xóa gạch chân mặc định của thẻ <a> */
+}
+
+/*
+   Vị trí HTML: Bộ chọn kết hợp 2 lớp <a class="btn-link btn-primary"> ("Đặt giữ cuốn này", "Tới trang Đặt giữ sách") ở index.html.
+   Tác dụng: Tô nền đặc cho nút kêu gọi hành động chính (Primary CTA) nổi bật hơn nút phụ .btn-link.
+*/
+.btn-link.btn-primary {
+  color: #ffffff;                                /* Chữ trắng nổi rõ */
+  background-color: #1f4e78;                     /* Nền xanh navy đặc thu hút người dùng bấm vào đặt sách */
+}
+
+/*
+   Vị trí HTML: Hai khối <section id="danh-muc" class="info-card"> và <section id="bang-gia" class="info-card"> ở index.html.
+   Tác dụng: Tạo khung thẻ trắng đồng nhất với .book-card cho phần Danh mục và Bảng giá.
+*/
+.info-card {
+  background-color: #ffffff;                     /* Nền trắng sạch sẽ */
+  border: 1px solid #d9d2c5;                     /* Viền mảnh đồng bộ */
+  border-radius: 8px;                            /* Bo 4 góc 8px */
+  padding: 1.5rem;                               /* Đệm trong thoáng đều 4 phía */
+  margin: 1.25rem 0;                             /* Tách khỏi các thẻ phía trên và phía dưới */
+}
+
+/*
+   Vị trí HTML: Tiêu đề <h2> nằm đầu mỗi khối .info-card ở index.html.
+*/
+.info-card h2 {
+  margin-top: 0;                                 /* Xóa lề trên 1.5rem mặc định của h2 để tiêu đề nằm sát đệm trên của thẻ */
+}
+
+/*
+   Vị trí HTML: Bộ chọn con trực tiếp — tiêu đề <h2> của <section id="sach-noi-bat" class="shelf-section">
+   và <section id="ke-sach" class="shelf-section"> ở index.html.
+*/
+.shelf-section > h2 {
+  margin-top: 2rem;                              /* Đẩy rộng khoảng trống phía trên để phân tách rõ giữa các khu vực trưng bày sách */
+}
+
+
+/* ==========================================================================
+   PHẦN 4: BẢNG GIÁ MUA SÁCH THEO SỐ LƯỢNG (TABLE — chỉ có ở index.html)
+   ========================================================================== */
+
+/*
+   Vị trí HTML: Thẻ <table class="price-table"> nằm trong <section id="bang-gia"> ở index.html.
+*/
+.price-table {
+  width: 100%;                                   /* Bảng tự co giãn rộng đúng 100% phần nội dung của thẻ cha .info-card thay vì đặt px cố định */
+  border-collapse: collapse;                     /* Gộp các đường viền kề nhau giữa các ô thành 1 nét mảnh duy nhất (nếu bỏ sẽ bị viền đôi xấu) */
+  margin-top: 0.75rem;                           /* Tách nhẹ bảng với đoạn mô tả phía trên */
+  font-size: 0.95rem;                            /* Cỡ chữ gọn gàng để 4 cột dữ liệu vừa đẹp cả trên điện thoại */
+}
+
+/*
+   Vị trí HTML: Mọi ô tiêu đề <th> và ô dữ liệu <td> trong .price-table ở index.html.
+*/
+.price-table th,
+.price-table td {
+  border: 1px solid #d9d2c5;                     /* Kẻ lưới phân chia rõ từng hàng, từng cột và các ô gộp rowspan/colspan */
+  padding: 0.65rem 0.75rem;                      /* Đệm bên trong ô để chữ không dính sát đường kẻ bảng */
+  text-align: left;                              /* Căn trái thống nhất (mặc định trình duyệt căn giữa thẻ <th> dễ lệch với dữ liệu bên dưới) */
+}
+
+/*
+   Vị trí HTML: 4 ô tiêu đề cột <th scope="col"> trong <thead> của .price-table ở index.html.
+*/
+.price-table thead th {
+  background-color: hsl(36, 40%, 92%);           /* Minh họa cách viết màu HSL: nền kem đậm nhẹ làm nổi bật hàng đầu bảng */
+  color: #1f4e78;                                /* Chữ xanh navy đồng bộ hệ tiêu đề */
+  font-weight: 700;                              /* In đậm tên cột */
+}
+
+/*
+   Vị trí HTML: 2 ô tiêu đề hàng <th scope="row"> ("Mua lẻ", "Mua theo nhóm") trong <tbody> ở index.html.
+*/
+.price-table tbody th {
+  background-color: #fbf7f0;                     /* Nền giấy kem nhạt phân biệt tiêu đề nhóm hàng với các ô số liệu nền trắng */
+  color: #1f4e78;                                /* Chữ xanh nhấn mạnh tên nhóm ưu đãi */
+  font-weight: 700;                              /* In đậm để dễ quét bảng theo hàng ngang */
+}
+
+/*
+   Vị trí HTML: Ô ghi chú gộp 4 cột <td colspan="4"> trong <tfoot> của .price-table ở index.html.
+*/
+.price-table tfoot td {
+  background-color: rgba(31, 78, 120, 0.06);     /* Nền xanh siêu nhạt tách phần ghi chú chân bảng khỏi dữ liệu chính */
+  font-style: italic;                            /* Chữ nghiêng đặc trưng cho ghi chú bổ sung */
+  font-size: 0.875rem;                           /* Nhỏ hơn nội dung bảng một bậc (14px) */
+  color: #5f5f5f;                                /* Màu xám dịu cho thông tin phụ */
+}
+
+
+/* ==========================================================================
+   PHẦN 5: BIỂU MẪU ĐẶT GIỮ SÁCH (FORM — chỉ có ở dat-sach.html)
+   ========================================================================== */
+
+/*
+   Vị trí HTML: Thẻ <form class="reserve-form" method="post"> trong <main> ở dat-sach.html.
+*/
+.reserve-form {
+  margin-top: 1rem;                              /* Tách phần đầu biểu mẫu với tiêu đề <h2>Biểu mẫu đặt giữ sách</h2> */
+}
+
+/*
+   Vị trí HTML: Các khối <div class="form-group"> gom từng cặp nhãn + ô nhập liệu trong .reserve-form ở dat-sach.html.
+   (Dùng <div> vì chỉ gom để giãn cách bố cục, không có vai trò vùng ngữ nghĩa riêng).
+*/
+.form-group {
+  margin-bottom: 1.1rem;                         /* Giãn khoảng cách thoáng đều giữa từng trường nhập liệu */
+}
+
+/*
+   Vị trí HTML: Nhãn <label> trực tiếp của từng ô nhập và thẻ <p class="group-label"> tiêu đề nhóm radio/checkbox ở dat-sach.html.
+*/
+.form-group > label,
+.group-label {
+  display: block;                                /* Cho nhãn chiếm trọn 1 dòng riêng để ô nhập rơi xuống thẳng hàng phía dưới, dễ đọc và dễ điền */
+  font-weight: 500;                              /* Đậm vừa giúp phân biệt rõ tên trường với chữ gợi ý placeholder bên trong ô */
+  margin-bottom: 0.35rem;                        /* Đặt nhãn bám sát vào ô nhập của chính nó */
+  color: #2b2b2b;                                /* Màu chữ đậm rõ ràng */
+}
+
+/*
+   Vị trí HTML: Toàn bộ ô nhập liệu dạng hộp (text, tel, email, number, date, password, select, textarea) trong .reserve-form ở dat-sach.html.
+   Lưu ý: Cố tình chọn riêng từng type để KHÔNG ảnh hưởng đến input radio và checkbox (vì radio/checkbox không được đặt width: 100%).
+*/
+.reserve-form input[type="text"],
+.reserve-form input[type="tel"],
+.reserve-form input[type="email"],
+.reserve-form input[type="number"],
+.reserve-form input[type="date"],
+.reserve-form input[type="password"],
+.reserve-form select,
+.reserve-form textarea {
+  width: 100%;                                   /* Kéo rộng kín chiều ngang biểu mẫu; nhờ box-sizing: border-box nên không bị tràn viền dù có padding */
+  padding: 0.6rem 0.75rem;                       /* Đệm trong rộng rãi để dễ nhập liệu trên cả máy tính lẫn điện thoại */
+  font-family: inherit;                          /* Đồng bộ phông chữ Be Vietnam Pro với toàn trang */
+  font-size: 1rem;                               /* Cỡ chữ 1rem dễ đọc và tự phóng to theo cài đặt trình duyệt */
+  color: #2b2b2b;                                /* Màu chữ nhập vào rõ nét */
+  background-color: #fbf7f0;                     /* Nền kem nhạt phân biệt vùng nhập liệu với nền trắng của thẻ .book-card */
+  border: 1px solid #d9d2c5;                     /* Viền mảnh gọn gàng */
+  border-radius: 6px;                            /* Bo góc đồng bộ phong cách toàn trang */
+}
+
+/*
+   Vị trí HTML: Dòng gợi ý <p class="field-hint"> dưới ô Số điện thoại trong dat-sach.html.
+*/
+.field-hint {
+  font-size: 0.875rem;                           /* Cỡ chữ nhỏ gọn (14px) cho chú thích phụ */
+  color: #5f5f5f;                                /* Màu xám dịu để không tranh sự chú ý với nhãn chính */
+  margin-top: 0.3rem;                            /* Sát ngay dưới ô nhập để người dùng hiểu nó giải thích cho ô đó */
+  margin-bottom: 0;                              /* Tránh cộng thêm lề dưới vào .form-group */
+}
+
+/*
+   Vị trí HTML: Từng dòng <div class="choice-item"> bọc 1 nút radio hoặc 1 ô checkbox kèm <label> ở dat-sach.html.
+*/
+.choice-item {
+  margin-bottom: 0.4rem;                         /* Tách nhẹ các phương án chọn để dễ bấm chính xác, không bấm nhầm dòng kế bên */
+}
+
+/*
+   Vị trí HTML: Thẻ <input type="radio"> và <input type="checkbox"> bên trong .choice-item ở dat-sach.html.
+*/
+.choice-item input {
+  margin-right: 0.45rem;                         /* Tạo khoảng trống giữa ô tròn/ô vuông tích chọn và chữ nhãn bên phải */
+}
+
+/*
+   Vị trí HTML: Khối <div class="form-actions"> chứa 2 nút Submit và Reset ở cuối biểu mẫu dat-sach.html.
+*/
+.form-actions {
+  margin-top: 1.25rem;                           /* Tách khu vực nút gửi khỏi ô ghi chú phía trên */
+}
+
+/*
+   Vị trí HTML: Bộ chọn nhóm cho nút <button type="submit" class="btn-submit"> và <button type="reset" class="btn-reset"> ở dat-sach.html.
+   Tác dụng: Khai báo chung phông chữ, kích thước, bo góc để hai nút đồng bộ trước khi tách màu riêng bên dưới.
+*/
+.btn-submit,
+.btn-reset {
+  font-family: inherit;                          /* Kế thừa phông chữ trang */
+  font-size: 1rem;                               /* Cỡ chữ rõ ràng, đồng đều */
+  font-weight: 500;                              /* Chữ đậm vừa */
+  padding: 0.65rem 1.25rem;                      /* Đệm rộng rãi cho thao tác bấm thoải mái */
+  border-radius: 6px;                            /* Bo góc mềm mại */
+  cursor: pointer;                               /* Hiện bàn tay khi rê chuột */
+  margin-right: 0.5rem;                          /* Tách khoảng cách giữa 2 nút */
+  margin-bottom: 0.5rem;                         /* Chừa khoảng thở nếu nút rớt dòng trên màn hình hẹp */
+}
+
+/*
+   Vị trí HTML: Nút <button type="submit" class="btn-submit"> ("Gửi yêu cầu đặt giữ") ở dat-sach.html.
+*/
+.btn-submit {
+  color: #ffffff;                                /* Chữ trắng nổi bật */
+  background-color: #b5462a;                     /* Nền đỏ gạch nhấn mạnh hành động chính là gửi biểu mẫu */
+  border: 1px solid #b5462a;                     /* Viền đồng màu nền */
+}
+
+/*
+   Vị trí HTML: Nút <button type="reset" class="btn-reset"> ("Nhập lại") ở dat-sach.html.
+*/
+.btn-reset {
+  color: #2b2b2b;                                /* Chữ xám đậm nhẹ nhàng hơn nút chính để tránh người dùng bấm nhầm xóa hết dữ liệu */
+  background-color: #fbf7f0;                     /* Nền kem trung tính */
+  border: 1px solid #d9d2c5;                     /* Viền mảnh phân định khung nút */
+}
+
+
+/* ==========================================================================
+   PHẦN 6: PHẦN PHỤ (ASIDE) & CHÂN TRANG (FOOTER) — có ở cả 2 trang
+   ========================================================================== */
+
+/*
+   Vị trí HTML: Thẻ ngữ nghĩa <aside class="info-aside"> nằm trực tiếp trong <body> ở cả index.html và dat-sach.html
+   (tạo vùng complementary trên cây trợ năng; chứa "Góc nhỏ của Tiệm Sách ShadowGarden" hoặc "Lưu ý khi đặt giữ").
+*/
+.info-aside {
+  background-color: hsl(36, 40%, 94%);           /* Nền kem ngả ấm (HSL) hơi khác nền trang để phân biệt đây là hộp thông tin bổ sung */
+  border: 1px solid #d9d2c5;                     /* Viền mảnh bao quanh */
+  border-left: 4px solid #1f4e78;                /* Viền trái dày màu xanh tạo điểm nhấn cho hộp lưu ý */
+  border-radius: 6px;                            /* Bo góc nhẹ */
+  padding: 1.25rem 1.5rem;                       /* Đệm trong thoáng đều */
+  margin: 1.5rem 0;                              /* Tách riêng khỏi <main> phía trên và <footer> phía dưới */
+}
+
+/*
+   Vị trí HTML: Tiêu đề <h2> bên trong <aside class="info-aside"> ở cả 2 trang.
+*/
+.info-aside h2 {
+  margin-top: 0;                                 /* Xóa lề trên để tiêu đề nằm gọn trong hộp */
+  font-size: 1.25rem;                            /* Nhỏ hơn h2 ở nội dung chính một chút vì đây là vùng thông tin phụ */
+}
+
+/*
+   Vị trí HTML: Danh sách <ul> các lưu ý bên trong <aside class="info-aside"> ở dat-sach.html.
+*/
+.info-aside ul {
+  padding-left: 1.25rem;                         /* Thụt đầu dòng gọn gàng cho dấu chấm */
+  margin-bottom: 0;                              /* Bỏ lề đáy thừa của danh sách */
+}
+
+/*
+   Vị trí HTML: Thẻ ngữ nghĩa <footer> (vùng contentinfo) ở cuối <body> trên cả index.html và dat-sach.html.
+*/
+footer {
+  margin-top: 2rem;                              /* Đẩy chân trang tách biệt rõ khỏi phần thân và phần phụ */
+  padding: 1.25rem 0 4.5rem 0;                   /* Đệm đáy lớn 4.5rem để khi cuộn xuống tận cùng, nút cố định .back-to-top KHÔNG che mất chữ chân trang */
+  border-top: 2px solid #d9d2c5;                 /* Đường kẻ ngang 2px đánh dấu ranh giới kết thúc nội dung chính */
+  font-size: 0.875rem;                           /* Cỡ chữ 14px (0.875rem) nhỏ gọn phù hợp thông tin chân trang, vẫn phóng to khi người dùng chỉnh cỡ chữ trình duyệt */
+  color: #5f5f5f;                                /* Màu xám trầm làm dịu phần thông tin bản quyền/địa chỉ */
+  text-align: center;                            /* Căn giữa toàn bộ dòng chữ ở chân trang cho cân đối */
+}
+
+/*
+   Vị trí HTML: Thẻ <p class="note" id="gio-mo-cua"> bên trong <footer> ở cả 2 trang ("Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày.").
+   Minh họa Độ ưu tiên (Specificity — Session 6 Lesson 04):
+   - Bộ chọn "footer .note" có điểm (0, 1, 1): 1 class + 1 thẻ.
+   - Bộ chọn "#gio-mo-cua" ngay bên dưới có điểm (1, 0, 0): 1 ID.
+   -> Vì ID > (class + thẻ), màu chữ #1f4e78 của #gio-mo-cua sẽ THẮNG màu #5f5f5f của footer .note,
+      trong khi font-weight: 700 vẫn được giữ lại vì #gio-mo-cua không ghi đè thuộc tính đó.
+*/
+footer .note {
+  font-weight: 700;                              /* In đậm dòng giờ mở cửa cho khách dễ thấy */
+  color: #5f5f5f;                                /* Sẽ bị ghi đè bởi #gio-mo-cua bên dưới (có thể thấy gạch ngang trong DevTools -> Styles) */
+}
+
+#gio-mo-cua {
+  color: #1f4e78;                                /* Thắng footer .note nhờ độ ưu tiên ID (1, 0, 0), làm nổi bật dòng giờ mở cửa bằng màu xanh thương hiệu */
+}
+
+
+/* ==========================================================================
+   PHẦN 7: NÚT CỐ ĐỊNH CUỘN VỀ ĐẦU TRANG (POSITION: FIXED — có ở cả 2 trang)
+   ========================================================================== */
+
+/*
+   Vị trí HTML: Thẻ <a class="back-to-top" href="#dau-trang">Lên đầu trang</a> đặt ở cuối <body> trên cả 2 trang.
+   Lưu ý: href="#dau-trang" trỏ về id="dau-trang" đặt ở thẻ <body> (KHÔNG đặt ở <header> dính vì header
+   luôn nằm sẵn ở mép trên nên bấm vào sẽ không cuộn lên được).
+*/
+.back-to-top {
+  position: fixed;                               /* Bám cố định theo khung nhìn trình duyệt: cuộn trang đi đâu nút vẫn nằm yên ở góc dưới-phải */
+  right: 1rem;                                   /* Cách mép phải màn hình 1rem (16px) */
+  bottom: 1rem;                                  /* Cách mép dưới màn hình 1rem (16px) */
+  z-index: 20;                                   /* Cao hơn cả header (10) để luôn nổi trên cùng và bấm được mọi lúc */
+  padding: 0.5rem 0.9rem;                        /* Đệm trong tạo dáng nút gọn gàng, dễ bấm */
+  font-size: 0.875rem;                           /* Cỡ chữ nhỏ gọn (14px) không chiếm nhiều diện tích màn hình */
+  font-weight: 700;                              /* Chữ đậm dễ đọc */
+  color: #ffffff;                                /* Chữ trắng nổi bật */
+  background-color: #1f4e78;                     /* Nền xanh navy đồng bộ thương hiệu */
+  border-radius: 999px;                          /* Bo tròn thành hình viên thuốc hiện đại */
+  text-decoration: none;                         /* Bỏ gạch chân mặc định của thẻ <a> */
+}

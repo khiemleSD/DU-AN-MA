@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt giữ sách — Tiệm Sách ShadowGarden</title>
+  <meta name="description" content="Đặt giữ sách trực tuyến tại Tiệm Sách ShadowGarden — giữ sách miễn phí trong 3 ngày tại khu Đồi Nắng.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="dau-trang">
+  <header>
+    <p class="site-name"><a href="index.html">Tiệm Sách ShadowGarden</a></p>
+
+    <form class="search-form" action="index.html" method="get">
+      <label for="tu-khoa">Tìm sách</label>
+      <input type="text" id="tu-khoa" name="tu_khoa" placeholder="Tên sách hoặc mã S01">
+      <button type="submit">Tìm</button>
+    </form>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="dat-sach.html" class="active-link">Đặt giữ sách</a></li>
+        <li><a href="index.html#danh-muc">Danh mục</a></li>
+        <li><a href="index.html#bang-gia">Bảng giá</a></li>
+        <li><a href="#gio-mo-cua">Giờ mở cửa</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <article class="book-card">
+      <p class="badge">Giữ sách 3 ngày</p>
+      <h1>Đặt giữ sách tại Tiệm Sách ShadowGarden</h1>
+      <p>
+        Điền biểu mẫu bên dưới để tiệm giữ riêng cuốn sách bạn cần.
+        Các mục có dấu <strong>(*)</strong> là thông tin bắt buộc.
+      </p>
+
+      <section>
+        <h2>Biểu mẫu đặt giữ sách</h2>
+
+        <form class="reserve-form" action="/dat-sach" method="post">
+          <div class="form-group">
+            <label for="ho-ten">Họ và tên (*)</label>
+            <input type="text" id="ho-ten" name="ho_ten" required maxlength="60" placeholder="Ví dụ: Quoc Anh Gay">
+          </div>
+
+          <div class="form-group">
+            <label for="so-dien-thoai">Số điện thoại (*)</label>
+            <input type="tel" id="so-dien-thoai" name="so_dien_thoai" required pattern="0[0-9]{9}" placeholder="0912345678">
+            <p class="field-hint">Nhập đúng 10 chữ số bắt đầu bằng số 0 (dùng kiểu tel kèm pattern để giữ số 0 đầu).</p>
+          </div>
+
+          <div class="form-group">
+            <label for="thu-dien-tu">Thư điện tử (*)</label>
+            <input type="email" id="thu-dien-tu" name="thu_dien_tu" required placeholder="QuocAnhGay.doc@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="ten-sach">Chọn tựa sách (*)</label>
+            <select id="ten-sach" name="ten_sach" required>
+              <option value="">-- Chọn sách muốn đặt giữ --</option>
+              <option value="S01">S01 — I'm an Evil God (500.000 đồng)</option>
+              <option value="S02">S02 — Kage no Jitsuryokusha ni Naritakute! (600.000 đồng)</option>
+              <option value="S03">S03 — The Extra's Academy Survival Guide (450.000 đồng)</option>
+              <option value="S04">S04 — The Academy's Sashimi Sword Master (450.000 đồng)</option>
+              <option value="S05">S05 — Blink Master of the Magic Academy (450.000 đồng)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="so-luong">Số lượng cuốn (*)</label>
+            <input type="number" id="so-luong" name="so_luong" min="1" max="10" value="1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="ngay-nhan">Ngày dự kiến nhận sách (*)</label>
+            <input type="date" id="ngay-nhan" name="ngay_nhan" min="2026-01-01" required>
+          </div>
+
+          <div class="form-group">
+            <p class="group-label">Cách nhận sách (*)</p>
+            <div class="choice-item">
+              <input type="radio" id="tai-tiem" name="cach_nhan" value="tai_tiem" checked>
+              <label for="tai-tiem">Nhận trực tiếp tại giường của tiệm</label>
+            </div>
+            <div class="choice-item">
+              <input type="radio" id="giao-tan-noi" name="cach_nhan" value="giao_tan_noi">
+              <label for="giao-tan-noi">Giao tận nơi</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <p class="group-label">Dịch vụ kèm theo (chọn một hoặc nhiều)</p>
+            <div class="choice-item">
+              <input type="checkbox" id="boc-sach" name="dich_vu" value="boc_sach">
+              <label for="boc-sach">Bọc sách giữ bìa</label>
+            </div>
+            <div class="choice-item">
+              <input type="checkbox" id="goi-qua" name="dich_vu" value="goi_qua">
+              <label for="goi-qua">Gói quà giấy kraft</label>
+            </div>
+            <div class="choice-item">
+              <input type="checkbox" id="thiep-tay" name="dich_vu" value="thiep_tay">
+              <label for="thiep-tay">Kèm thiệp chúc viết tay</label>
+            </div>
+            <div class="choice-item">
+              <input type="checkbox" id="nu-hon" name="nu_hon" value="nu_hon" checked>
+              <label for="nu-hon">Một nụ hôn lốc xoáy</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ma-tra-cuu">Mã bí mật nhận sách (tùy chọn)</label>
+            <input type="password" id="ma-tra-cuu" name="ma_tra_cuu" maxlength="20" placeholder="Nhập mã riêng khi đến lấy sách">
+          </div>
+
+          <div class="form-group">
+            <label for="ghi-chu">Ghi chú cho tiệm</label>
+            <textarea id="ghi-chu" name="ghi_chu" rows="3" maxlength="999" placeholder="Lời nhắn gửi chị Mai (tối đa 999 ký tự)..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit">Gửi yêu cầu đặt giữ</button>
+            <button type="reset" class="btn-reset">Nhập lại</button>
+          </div>
+        </form>
+      </section>
+    </article>
+  </main>
+
+  <aside class="info-aside">
+    <h2>Lưu ý khi đặt giữ</h2>
+    <ul>
+      <li>Tiệm giữ sách tối đa <strong>3 ngày</strong> kể từ ngày dự kiến nhận.</li>
+      <li>Khi đến nhận, bạn đọc chỉ cần báo họ tên hoặc số điện thoại đã đăng ký.</li>
+      <li>
+        Biểu mẫu gửi dữ liệu bằng phương thức <em>POST</em> và trình duyệt kiểm tra trước các định dạng cơ bản.
+        Khi đưa lên máy chủ thực tế, cần chạy qua <em>HTTPS</em> để bảo mật đường truyền và kiểm tra lại dữ liệu ở phía máy chủ.
+      </li>
+    </ul>
+  </aside>
+
+  <footer>
+    <p class="note" id="gio-mo-cua">Tiệm mở cửa từ 8 giờ đến 21 giờ mỗi ngày.</p>
+    <p>Địa chỉ: số 12 đường Hiền Giã, khu Đồi Nắng.</p>
+    <p>Tiệm Sách ShadowGarden — Bài tập tổng hợp HTML5 &amp; CSS cơ bản.</p>
+  </footer>
+
+  <a class="back-to-top" href="#dau-trang">Lên đầu trang</a>
+</body>
+</html>
